@@ -1,0 +1,117 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0%;
+    background-color: #f4f6f8;
+    color: #333;
+
+}
+
+header{
+    background-color: aqua;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+header h1{
+margin: 0;
+
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+
+main{
+max-width: 1000px;
+margin: 0%;
+padding:  20px;
+}
+
+.main img{
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.gallery{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+
+}
+
+.gallery img{
+    width: 100%;
+    border-radius: 8px;
+
+}
+
+#map{
+    height: 350px;
+    border-radius:  8px;
+}
+
+footer{
+    background-color: aquamarine;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+.box{
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: white;
+
+}
+
+label{
+    display: block;
+    margin-top: 10px;
+}
+
+input select{
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    box-sizing: border-box;
+}
+
+button{
+    width: 100%;
+    margin-top: 15px;
+    cursor: pointer; /* Ï„Î¿ Î²ÎµÎ»Î±ÎºÎ¹ Î³Î¹Î½ÎµÏ„Î±Î¹ "Ï‡ÎµÏÎ±ÎºÎ¹"=clickable*/
+
+}
+
+
+.error{
+    color: red;
+}
+
+.success{
+    color: green;
+
+}
+.menu li{
+    margin: 10px 0;
+}
+
+@media(max-width: 600px){ /*Î¿Î¹ ÎºÎ±Î½Î¿Î½ÎµÏ‚ Î¼ÎµÏƒÎ± ÏƒÏ„Î± Î±Î³ÎºÏ…ÏƒÏ„ÏÎ± Î¼Î¿Î½Î¿ Î¼ÎµÏ‡ÏÎ¹ Î· Î¿Î¸Î¿Î½Î· ÎµÏ‡ÎµÎ¹ Î¼Î·ÎºÎ¿Ï‚ 600 (Ï€Ï‡ Î³Î¹Î± Ï„Î±Î¼Ï€Î»ÎµÏ„ 800)*/
+    header
+    {flex-direction: column;}
+
+    .gallery{
+    grid-template-columns: 1fr;
+
+    }
+}

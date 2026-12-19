@@ -8,7 +8,7 @@
         <title>Equilend - Δανεισμός εξοπλισμού</title>
         <! -- το δικο σας αρχειο CSS>
         <link rel="stylesheet" href="css/style.css">
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet/css">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     </head>
 
     <body>
@@ -26,13 +26,13 @@
                  <p>Το Equilend είναι η υπηρεσία δανεισμού εξοπλισμού του εργαστηρίου
                     Οι φοιτητές μπορούν να δανειστούν laptop, cameras, Arduino kit, VR glasses  
                     για τις εργασίες τους </p>
-                 <img scr="pictures/hero.png">
+                 <img src="pictures/hero.png">
             </section>
 
             <section>
                 <h2>Τι μπορείτε να δανειστείτε</h2>
                 <div class="gallery">
-                    <img scr="pictures/laptop.png" alt="Laptop">
+                    <img src="pictures/laptop.png" alt="Laptop">
                     <! βαζουμε με τον ιδιο τροπο τις υπολοιπες εικονες>
                 </div>
             </section>
@@ -51,10 +51,17 @@
         </footer>
 
         <! Η Javascript της βιβλιοθηκης leaflet>
-        <script scr="https://unpkg.com/leaflet@1.9.4/dist/leaflet/css"></script>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
         <script>
-            //Δημιουργια χάρτη μεσα στο div με id="map". Με το var δηλωνω μεταβλητη στη Javascript
-            var map = L.map('map').setView([40.63445325338488, 22.9392902988927], 16); //Βαζω τις τιμες του σημειου που θελω να βαλω, και το 20 ειναι το ζουμ. απο 15 εως 20 ειναι καλα για ιστοσελιδα 
+            var map = L.map('map').setView([40.63445325338488, 22.9392902988927], 16);
+
+             L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+             attribution: '&copy; OpenStreetMap'
+             }).addTo(map);
+
+             L.marker([40.63445325338488, 22.9392902988927]).addTo(map)
+            .bindPopup('Booklend - Εργαστήριο Πληροφορικής')
+            .openPopup();
         </script>
     </body>
 </html>
