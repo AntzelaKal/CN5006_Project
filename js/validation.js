@@ -33,8 +33,6 @@ function validateRegister() {
     return true;
 }
 
-// Έλεγχος της φόρμας σύνδεσης (login.php)
-// Μας ενδιαφερει να μην ειναι κενα τα πειδια.
 function validateLogin() {
     var email= document.getElementById("email").value.trim();
     var password= document.getElementById("password").value;

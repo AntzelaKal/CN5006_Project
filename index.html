@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="el">
+    <head>
+        <meta charset="UTF-8">
+        <meta name = "viewport" content="width=device-width, initial-scale=1.0">
+        <title>BookRoom - Δανεισμός βιβλίων</title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    </head>
+
+    <body>
+        <header>
+            <h1>BookRoom</h1>
+            <nav>
+                <a href="login.php">Σύνδεση</a>
+                <a href="register.php">Εγγραφή</a>
+            </nav>
+        </header>
+
+        <main>
+            <section>
+                 <h2>Καλως ήρθατε στη Κεντρική Δημοτική Βιβλιοθήκη Θεσσαλονίκης.</h2>
+                 <p>Βιβλία για όλες τις ηλικίες! <br>
+                    Δανειστείτε ή κρατήστε το βιβλίο που επιθυμείτε. <br>
+                    <a href="register.php">Γίνε μέλος.</a> </p>
+            </section>
+
+            <section>
+                <h2>Οι χώροι μας</h2>
+                <div class="gallery">
+                    <img src="pictures/hero.jpg" alt="Χώρος ανάγνωσης με ράφια βιβλίων" class="main-img">
+                    <img src="pictures/children.jpg" alt="Παιδικά βιβλία">
+                    <img src="pictures/shelves.jpg" alt="Διάδρομος με ράφια βιβλίων">
+                </div>
+            </section>
+
+            <section>
+                <h2>Που θα μας βρείτε</h2>
+                <p><b>Κεντρική Δημοτική Βιβλιοθήκη Θεσσαλονίκης</b><br>
+                    Εθνικής Αμύνης 27, 54621 Θεσσαλονίκη <br>
+                    Τηλέφωνο: 2313 318570 <br>
+                    Ώρες: Δευτέρα έως Παρασκευή, 08:00–20:30</p>
+                <div id="map"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 BookRoom - Κεντρική Δημοτική Βιβλιοθήκη Θεσσαλονίκης </p>
+        </footer>
+
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script>
+            var map = L.map('map').setView([40.629895, 22.951996], 16);
+
+             L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+             attribution: '&copy; OpenStreetMap'
+             }).addTo(map);
+
+             L.marker([40.629895, 22.951996]).addTo(map)
+            .bindPopup('Bookroom - Δημοτική Βιβλιοθήκη')
+            .openPopup();
+        </script>
+    </body>
+</html>

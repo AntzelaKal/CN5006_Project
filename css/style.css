@@ -1,117 +1,201 @@
-body{
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 0%;
-    background-color: #f4f6f8;
-    color: #333;
+/* BookRoom - Η ηλεκτρονική υπηρεσία της Κεντρικής Δημοτικής Βιβλιοθήκης Θεσσαλονίκης */
 
-}
-
-header{
-    background-color: aqua;
-    color: white;
-    padding: 15px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-}
-
-header h1{
-margin: 0;
-
-}
-
-nav a{
-    color: white;
-    text-decoration: none;
-    margin-left: 15px;
-}
-
-
-main{
-max-width: 1000px;
-margin: 0%;
-padding:  20px;
-}
-
-.main img{
-    width: 100%;
-    max-height: 350px;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-.gallery{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-
-}
-
-.gallery img{
-    width: 100%;
-    border-radius: 8px;
-
-}
-
-#map{
-    height: 350px;
-    border-radius:  8px;
-}
-
-footer{
-    background-color: aquamarine;
-    color: white;
-    text-align: center;
-    padding: 10px;
-}
-
-.box{
-    max-width: 400px;
-    margin: 40px auto;
-    padding: 25px;
-    background-color: white;
-
-}
-
-label{
-    display: block;
-    margin-top: 10px;
-}
-
-input select{
-    width: 100%;
-    padding: 8px;
-    margin-top: 5px;
+* {
     box-sizing: border-box;
 }
 
-button{
-    width: 100%;
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #FAF3E8;
+    color: #3B2A20;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+header {
+    background-color: #3B2A20;
+    color: #FAF3E8;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+nav a {
+    color: #FAF3E8;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #E0A899;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+main img {
+    max-width: 100%;
+    border-radius: 12px;
+}
+
+.gallery {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.gallery img {
+    flex: 1 1 200px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(59, 42, 32, 0.15);
+}
+
+#map {
+    height: 350px;
+    border-radius: 12px;
+    margin: 25px 0;
+    box-shadow: 0 4px 12px rgba(59, 42, 32, 0.15);
+}
+
+footer {
+    background-color: #5A6B4F;
+    color: #FAF3E8;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* Φόρμες */
+.box {
+    max-width: 420px;
+    margin: 50px auto;
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(59, 42, 32, 0.12);
+}
+
+.box h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+label {
+    display: block;
     margin-top: 15px;
-    cursor: pointer; /* Ï„Î¿ Î²ÎµÎ»Î±ÎºÎ¹ Î³Î¹Î½ÎµÏ„Î±Î¹ "Ï‡ÎµÏÎ±ÎºÎ¹"=clickable*/
-
+    margin-bottom: 5px;
+    font-weight: bold;
 }
 
-
-.error{
-    color: red;
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #D8C7B4;
+    border-radius: 10px;
+    background-color: #FDFBF7;
+    font-size: 16px;
 }
 
-.success{
-    color: green;
-
-}
-.menu li{
-    margin: 10px 0;
+input:focus, select:focus {
+    outline: none;
+    border-color: #A85B38;
 }
 
-@media(max-width: 600px){ /*Î¿Î¹ ÎºÎ±Î½Î¿Î½ÎµÏ‚ Î¼ÎµÏƒÎ± ÏƒÏ„Î± Î±Î³ÎºÏ…ÏƒÏ„ÏÎ± Î¼Î¿Î½Î¿ Î¼ÎµÏ‡ÏÎ¹ Î· Î¿Î¸Î¿Î½Î· ÎµÏ‡ÎµÎ¹ Î¼Î·ÎºÎ¿Ï‚ 600 (Ï€Ï‡ Î³Î¹Î± Ï„Î±Î¼Ï€Î»ÎµÏ„ 800)*/
-    header
-    {flex-direction: column;}
+button {
+    width: 100%;
+    margin-top: 20px;
+    background-color: #A85B38;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
 
-    .gallery{
-    grid-template-columns: 1fr;
+button:hover {
+    background-color: #8F4C2E;
+}
 
+.error {
+    background-color: #F9E2DC;
+    color: #8B3220;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.success {
+    background-color: #E3EBDD;
+    color: #3F5233;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+a {
+    color: #A85B38;
+}
+
+/* Μενού dashboard */
+.menu {
+    list-style: none;
+    padding: 0;
+}
+
+.menu li {
+    margin: 12px 0;
+}
+
+.menu a {
+    display: block;
+    background-color: #FFFFFF;
+    padding: 15px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #3B2A20;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(59, 42, 32, 0.10);
+}
+
+.menu a:hover {
+    background-color: #F3E7D7;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav a {
+        margin: 10px;
+        display: inline-block;
+    }
+
+    .box {
+        margin: 25px 15px;
+    }
+
+    #map {
+        height: 250px;
     }
 }
