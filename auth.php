@@ -29,7 +29,7 @@ function checkRole($role_id){
     echo '<link rel="stylesheet" href="css/style.css">';
     echo '<div class="box">';
     echo '<h2>Forbidden Action </h2>'; 
-    echo '<p>   Δεν έχετε δικαίωμα προσβασης σε αυτή τη σελίδα </p> ';
+    echo '<p>   Δεν έχετε δικαίωμα πρόσβασης σε αυτή τη σελίδα </p> ';
     echo '<a href="dashboard.php">Επιστροφή στο dashboard </a>';
     echo '</div>';
     exit;
