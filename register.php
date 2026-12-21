@@ -1,6 +1,7 @@
 <?php
 
 include 'db.php';
+include 'User.php';
 
 $error = "";
 
@@ -30,34 +31,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "Λάθος κωδικός για εγγραφή βιβλιοθηκονόμου.";
     }
 
-    if ($error == "") {
-        $stmt = $conn ->prepare("SELECT user_id FROM users WHERE email = ?");
-        $stmt ->bind_param("s", $email); 
-        $stmt ->execute(); 
-        $result = $stmt ->get_result(); 
-        if ($result ->num_rows > 0) { 
-            $error = "Υπάρχει ήδη λογαριασμός με αυτό το e-mail.";
-        }
+     $userModel = new User($conn);
+
+    if ($error == "" && $userModel->findByEmail($email)) {
+        $error = "Υπάρχει ήδη λογαριασμός με αυτό το e-mail.";
+    }
+
+    if ($error == "" && $userModel->findByUsername($username)) {
+        $error = "Υπάρχει ήδη λογαριασμός με αυτό το username.";
     }
 
     if ($error == "") {
-        $stmt = $conn ->prepare("SELECT user_id FROM users WHERE username = ?");
-        $stmt ->bind_param("s", $username); 
-        $stmt ->execute(); 
-        $result = $stmt ->get_result(); 
-        if ($result ->num_rows > 0) { 
-            $error = "Υπάρχει ήδη λογαριασμός με αυτό το username.";
-        }
-    }
-
-    if ($error == "") {
-        $hash = password_hash($password, PASSWORD_DEFAULT);
-        $stmt = $conn->prepare("INSERT INTO users (username, email, password_hash, role_id) VALUES (?, ?, ?, ?)");
-        $stmt->bind_param("sssi", $username, $email, $hash, $role_id);
-        $stmt->execute();
-        
-        header("Location: login.php?registered=1"); 
-        exit; 
+        $userModel->create($username, $email, $password, $role_id);
+        header("Location: login.php?registered=1");
+        exit;
     }
 }
 ?>
