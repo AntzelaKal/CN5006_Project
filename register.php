@@ -16,6 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = "Συμπληρώστε όλα τα πεδία."; 
     } elseif (strlen($username) < 5) {
         $error = "Το username πρέπει να έχει τουλάχιστον 5 χαρακτήρες.";
+    } elseif (mb_strlen($username, 'UTF-8') > 50) {
+        $error = "Το username πρέπει να έχει έως 50 χαρακτήρες.";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = "Το e-mail δεν είναι έγκυρο";
     } elseif (strlen($password) < 6) {

@@ -1,4 +1,6 @@
-
+/**
+ * Ελέγχει τη φόρμα εγγραφής πριν την υποβολή.
+ */
 function validateRegister() {
     var username= document.getElementById("username").value.trim(); 
     var email= document.getElementById("email").value.trim();
@@ -33,6 +35,9 @@ function validateRegister() {
     return true;
 }
 
+/**
+ * Ελέγχει τη φόρμα σύνδεσης πριν την υποβολή.
+ */
 function validateLogin() {
     var email= document.getElementById("email").value.trim();
     var password= document.getElementById("password").value;

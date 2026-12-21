@@ -1,7 +1,11 @@
 <?php
+
+
 session_start();
 
-
+/**
+ * Ελέγχει αν ο χρήστης είναι συνδεδεμένος, αλλιώς ανακατευθύνει στη σύνδεση.
+ */
 function checkLogin(){
     if(!isset($_SESSION['user_id'])){ 
 
@@ -10,6 +14,11 @@ function checkLogin(){
     }
 }
 
+/**
+ * Επιτρέπει την πρόσβαση μόνο στον ρόλο που δίνεται, αλλιώς εμφανίζει "Forbidden Action".
+ *
+ * @param int $role_id 1 = μέλος, 2 = βιβλιοθηκονόμος
+ */
 function checkRole($role_id){
  checkLogin(); 
   if ($_SESSION['role_id']!=$role_id){
@@ -20,8 +29,8 @@ function checkRole($role_id){
     echo '<link rel="stylesheet" href="css/style.css">';
     echo '<div class="box">';
     echo '<h2>Forbidden Action </h2>'; 
-    echo '<p>   Δεν εχετε δικαιωμα προσβασης σε αυτή τη σελίδα </p> ';
-    echo '<a href="dashboard.php">Επιστροφη στο dashboard </a>';
+    echo '<p>   Δεν εχετε δικαίωμα προσβασης σε αυτή τη σελίδα </p> ';
+    echo '<a href="dashboard.php">Επιστροφή στο dashboard </a>';
     echo '</div>';
     exit;
 

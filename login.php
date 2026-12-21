@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST'){
 $email= trim($_POST['email']);
 $password=$_POST['password'];
     if ($email==="" || $password==="" ){
-        $error="Συμπληρωστε email ή/και κωδικό";
+        $error="Συμπληρώστε email ή/και κωδικό";
     }
 
 
@@ -26,7 +26,7 @@ else {
         header("Location:dashboard.php");
         exit;
     }
-        else {$error="Λαθος e-mail ή κωδικός";
+        else {$error="Λάθος e-mail ή κωδικός";
         }
 
 }
@@ -37,7 +37,7 @@ else {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title> Συνδεση στο BookRoom</title>
+        <title> Σύνδεση στο BookRoom</title>
         <link rel="stylesheet" href=css/style.css>
         <script src="js/validation.js"></script>
     </head>
@@ -46,7 +46,7 @@ else {
             <h2>Σύνδεση χρήστη </h2>
             <?php 
             if(isset($_GET['registered'])){
-                echo '<p class="success"> Η εγγραφή ολοκληρώθηε. Συνδεθείτε</p>';
+                echo '<p class="success"> Η εγγραφή ολοκληρώθηκε. Συνδεθείτε</p>';
             }
             ?>
             <?php
@@ -58,9 +58,9 @@ else {
                 <input type="email" id="email" name="email">
                 <label for= "password"> Password </label>    
                 <input type="password" id="password" name="password">
-                <button type="submit" > Συνδεση </button>
+                <button type="submit" > Σύνδεση </button>
             </form>
-            <p>Δεν εχετε λογαριασμό; <a href="register.php"> Εγγραφή </a> </p>
+            <p>Δεν έχετε λογαριασμό; <a href="register.php"> Εγγραφή </a> </p>
             <p><a href="index.html"> Αρχική σελίδα </a> </p>
         </div>
     </body>
